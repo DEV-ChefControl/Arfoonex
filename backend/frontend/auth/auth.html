@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arfoonex - Autenticação</title>
+    <link rel="stylesheet" href="/auth/auth.css">
+    <link rel="stylesheet" href="/auth/auth-mobile.css">
+</head>
+<body>
+    <div class="bg-lines-container" id="bgLines"></div>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-left animate-left" id="animatedTexts">
+                <div class="carousel-container">
+                    <div class="bg-lines-container-white" id="bgLinesWhite"></div>
+                    <div class="carousel-slide active" style="background-image: linear-gradient(rgba(79, 70, 229, 0.7), rgba(124, 58, 237, 0.7)), url('../assets/images/auth/carrosel_1_901.jpg');">
+                        <div class="animated-text">
+                            <h2>Gestão Inteligente</h2>
+                            <p>Controle seu estoque e vendas em um só lugar com o Arfoonex.</p>
+                        </div>
+                    </div>
+                    <div class="carousel-slide" style="background-image: linear-gradient(rgba(79, 70, 229, 0.7), rgba(124, 58, 237, 0.7)), url('../assets/images/auth/carrosel_2_901.jpg');">
+                        <div class="animated-text">
+                            <h2>Resultados em Tempo Real</h2>
+                            <p>Acompanhe o crescimento da sua empresa com relatórios detalhados.</p>
+                        </div>
+                    </div>
+                    <div class="carousel-slide" style="background-image: linear-gradient(rgba(79, 70, 229, 0.7), rgba(124, 58, 237, 0.7)), url('../assets/images/auth/carrosel_3_901.jpg');">
+                        <div class="animated-text">
+                            <h2>Simples e Eficiente</h2>
+                            <p>Interface intuitiva pensada para agilizar o dia a dia do seu negócio.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-indicators">
+                    <div class="indicator active"></div>
+                    <div class="indicator"></div>
+                    <div class="indicator"></div>
+                </div>
+            </div>
+
+            <div class="login-right animate-right">
+                <div class="login-header animate-fade-up delay-100" id="loginHeader" style="display: block;">
+                    <h1 id="formTitle">Login</h1>
+                    <p id="formSubtitle">Entre na sua conta para acessar o sistema</p>
+                </div>
+                
+                <div class="company-header" id="companyHeader" style="display: none;">
+                    <button type="button" class="back-button" id="backButton">
+                        ← Voltar
+                    </button>
+                    <h1>Cadastre sua Empresa</h1>
+                    <p>Preencha as informações abaixo para configurar sua empresa no sistema Arfoonex.</p>
+                </div>
+                
+                <div id="successMessage" class="success-message">
+                    Operação realizada com sucesso! Redirecionando...
+                </div>
+
+                <!-- Login Form -->
+                <form id="loginForm">
+                    <div class="form-group animate-fade-up delay-200">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" name="email" placeholder="seu@email.com">
+                        <div id="loginEmailError" class="error-message"></div>
+                    </div>
+
+                    <div class="form-group animate-fade-up delay-300">
+                        <label for="loginPassword">Senha</label>
+                        <div class="password-input-wrapper">
+                            <input type="password" id="loginPassword" name="password" placeholder="Sua senha">
+                            <button type="button" class="toggle-password" data-target="loginPassword">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="eye-icon"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                            </button>
+                        </div>
+                        <div id="loginPasswordError" class="error-message"></div>
+                    </div>
+
+                    <button type="submit" class="btn-submit animate-fade-up delay-400" id="loginSubmitBtn">
+                        <span id="loginBtnText">Entrar</span>
+                    </button>
+                    <div class="register-link animate-fade-up delay-500">
+                        <p>Não tem uma conta? <a href="#" id="showRegisterLink">Criar Conta</a></p>
+                    </div>
+                </form>
+
+                <!-- Register Form -->
+                <form id="registerForm" style="display: none;">
+                    <div class="form-group">
+                        <label for="name">Nome Completo</label>
+                        <input type="text" id="name" name="name" placeholder="Seu nome">
+                        <div id="nameError" class="error-message"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="seu@email.com">
+                        <div id="emailError" class="error-message"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Senha</label>
+                        <div class="password-input-wrapper">
+                            <input type="password" id="password" name="password" placeholder="Mínimo 8 caracteres">
+                            <button type="button" class="toggle-password" data-target="password">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="eye-icon"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                            </button>
+                        </div>
+                        <div class="password-strength">
+                            <div class="strength-bar">
+                                <div id="strengthFill" class="strength-fill"></div>
+                            </div>
+                            <div id="strengthText"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirmar Senha</label>
+                        <div class="password-input-wrapper">
+                            <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Digite a senha novamente">
+                            <button type="button" class="toggle-password" data-target="confirmPassword">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="eye-icon"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                            </button>
+                        </div>
+                        <div id="confirmPasswordError" class="error-message"></div>
+                    </div>
+
+                    <button type="submit" class="btn-submit" id="registerSubmitBtn">
+                        <span id="registerBtnText">Criar Conta</span>
+                    </button>
+                    <div class="register-link">
+                        <p>Já tem uma conta? <a href="#" id="showLoginLink">Entrar</a></p>
+                    </div>
+                </form>
+
+                <!-- Company Form -->
+                <form id="companyForm" style="display: none;">
+                    <div class="form-group">
+                        <label for="companyName">Nome da Empresa</label>
+                        <input type="text" id="companyName" name="name" placeholder="Nome da sua empresa">
+                        <div id="companyNameError" class="error-message"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="companyEmail">Email da Empresa</label>
+                        <input type="email" id="companyEmail" name="email" placeholder="email@empresa.com">
+                        <div id="companyEmailError" class="error-message"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="companyCnpj">CNPJ (opcional)</label>
+                        <input type="text" id="companyCnpj" name="cnpj" placeholder="00.000.000/0000-00">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="categorySearchInput">Categoria</label>
+                        <div class="category-search-container">
+                            <input type="text" id="categorySearchInput" placeholder="Digite para buscar categoria..." autocomplete="off">
+                            <div id="categoryDropdown" class="category-dropdown" style="display: none;">
+                                <div class="category-list" id="categoryList"></div>
+                            </div>
+                        </div>
+                        <div id="categoryError" class="error-message"></div>
+                    </div>
+
+                    <button type="submit" class="btn-submit" id="companySubmitBtn">
+                        <span id="companyBtnText">Cadastrar Empresa</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="welcome-overlay" id="welcomeOverlay">
+        <div class="welcome-content">
+            <div class="welcome-icon">🎉</div>
+            <h1 class="welcome-title">Bem-vindo ao Arfoonex!</h1>
+            <p class="welcome-subtitle">Sua empresa foi cadastrada com sucesso</p>
+            
+            <div class="company-details">
+                <div class="company-detail-item">
+                    <div class="company-detail-label">Nome da Empresa</div>
+                    <div class="company-detail-value" id="companyNameValue">-</div>
+                </div>
+                <div class="company-detail-item">
+                    <div class="company-detail-label">Email</div>
+                    <div class="company-detail-value" id="companyEmailValue">-</div>
+                </div>
+                <div class="company-detail-item">
+                    <div class="company-detail-label">Categoria</div>
+                    <div class="company-detail-value" id="companyCategoryValue">-</div>
+                </div>
+                <div class="company-detail-item">
+                    <div class="company-detail-label">Tipo de Negócio</div>
+                    <div class="company-detail-value" id="companyBusinessTypeValue">-</div>
+                </div>
+            </div>
+            
+            <button class="welcome-button" id="goToDashboard">
+                Ir para o Painel
+            </button>
+        </div>
+    </div>
+
+    <script type="module" src="auth.js?v=2"></script>
+    <script type="module" src="/shared/api.js?v=1"></script>
+    <script type="module" src="/shared/constants.js?v=1"></script>
+</body>
+</html>
