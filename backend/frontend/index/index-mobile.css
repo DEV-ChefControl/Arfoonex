@@ -1,0 +1,152 @@
+/* Mobile Styles for Index Page */
+
+@media (max-width: 768px) {
+    body {
+        padding: 0;
+        margin: 0;
+    }
+
+    .hero {
+        padding: var(--spacing-2xl) var(--spacing-lg);
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: var(--font-size-2xl);
+        margin-bottom: var(--spacing-md);
+    }
+
+    .hero p {
+        font-size: var(--font-size-base);
+        margin-bottom: var(--spacing-lg);
+    }
+
+    .hero .btn {
+        width: 100%;
+        max-width: 300px;
+        padding: var(--spacing-sm);
+        font-size: var(--font-size-base);
+        margin: var(--spacing-xs) 0;
+    }
+
+    .features {
+        padding: var(--spacing-xl) var(--spacing-lg);
+    }
+
+    .features h2 {
+        font-size: var(--font-size-xl);
+        margin-bottom: var(--spacing-lg);
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-md);
+    }
+
+    .feature-card {
+        padding: var(--spacing-md);
+    }
+
+    .feature-card h3 {
+        font-size: var(--font-size-lg);
+        margin-bottom: var(--spacing-sm);
+    }
+
+    .feature-card p {
+        font-size: var(--font-size-sm);
+    }
+
+    .feature-icon {
+        width: 48px;
+        height: 48px;
+        margin-bottom: var(--spacing-sm);
+    }
+
+    .feature-icon svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    .cta {
+        padding: var(--spacing-xl) var(--spacing-lg);
+        text-align: center;
+    }
+
+    .cta h2 {
+        font-size: var(--font-size-xl);
+        margin-bottom: var(--spacing-md);
+    }
+
+    .cta p {
+        font-size: var(--font-size-sm);
+        margin-bottom: var(--spacing-lg);
+    }
+
+    .cta .btn {
+        width: 100%;
+        max-width: 300px;
+        padding: var(--spacing-sm);
+        font-size: var(--font-size-base);
+    }
+
+    footer {
+        padding: var(--spacing-lg);
+        text-align: center;
+    }
+
+    footer p {
+        font-size: var(--font-size-sm);
+    }
+}
+
+@media (max-width: 480px) {
+    .hero {
+        padding: var(--spacing-xl) var(--spacing-md);
+    }
+
+    .hero h1 {
+        font-size: var(--font-size-xl);
+    }
+
+    .hero p {
+        font-size: var(--font-size-sm);
+    }
+
+    .features {
+        padding: var(--spacing-lg) var(--spacing-md);
+    }
+
+    .features h2 {
+        font-size: var(--font-size-lg);
+    }
+
+    .feature-card {
+        padding: var(--spacing-sm);
+    }
+
+    .feature-card h3 {
+        font-size: var(--font-size-md);
+    }
+
+    .feature-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .feature-icon svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .cta {
+        padding: var(--spacing-lg) var(--spacing-md);
+    }
+
+    .cta h2 {
+        font-size: var(--font-size-lg);
+    }
+
+    footer {
+        padding: var(--spacing-md);
+    }
+}

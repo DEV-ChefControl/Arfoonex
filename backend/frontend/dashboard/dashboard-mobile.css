@@ -1,0 +1,210 @@
+/* Mobile Styles for Dashboard Page */
+
+@media (max-width: 768px) {
+    .dashboard-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: sticky;
+        top: 0;
+        left: 0;
+        padding: var(--spacing-sm) var(--spacing-md);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        z-index: var(--z-sidebar);
+    }
+
+    .sidebar-header {
+        margin-bottom: 0;
+        padding-bottom: 0;
+        border-bottom: none;
+        flex: 0 0 auto;
+        order: -1;
+    }
+
+    .sidebar-header h2 {
+        font-size: var(--font-size-sm);
+        margin: 0;
+        word-break: break-all;
+        overflow-wrap: break-word;
+        line-height: 1.4;
+        max-width: 150px;
+        text-align: left;
+    }
+
+    .sidebar-header h2 span {
+        display: inline-block;
+        margin-right: 0.1em;
+    }
+
+    .sidebar-header h2 span:nth-child(10n) {
+        display: block;
+        margin-right: 0;
+    }
+
+    .nav-menu {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        background: var(--gradient-primary); /* Aplicando o gradiente roxo idêntico à sidebar */
+        flex-direction: row;
+        justify-content: space-around;
+        padding: var(--spacing-xs) 0;
+        margin: 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        z-index: 1000;
+        list-style: none;
+        box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.15); /* Sombra para destacar do conteúdo */
+    }
+
+    .nav-menu li {
+        width: 100%;
+        margin: 0;
+    }
+
+    .nav-menu a {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: var(--spacing-xs) 0;
+        font-size: 10px;
+        gap: 4px;
+        color: rgba(255, 255, 255, 0.7); /* Cor clara para contraste no roxo */
+        transition: transform 0.3s ease, filter 0.3s ease;
+        -webkit-tap-highlight-color: transparent;
+        outline: none;
+        box-shadow: none;
+    }
+
+    .nav-menu a:focus,
+    .nav-menu a:active,
+    .nav-menu a:hover {
+        outline: none;
+        box-shadow: none;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .nav-menu a.active {
+        background: transparent; /* Removido background */
+        color: var(--color-surface);
+    }
+
+    .nav-menu a.active svg {
+        transform: translateY(-5px); /* Efeito de elevação */
+        filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.5)); /* Brilho no ícone */
+        transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .nav-menu a svg {
+        width: 20px;
+        height: 20px;
+        margin-right: 0;
+    }
+
+    .nav-menu a span {
+        display: block;
+        font-size: 10px;
+    }
+
+    .main-content {
+        margin-left: 0 !important;
+        width: 100% !important;
+        padding: var(--spacing-md) 0;
+        padding-bottom: 80px; /* Espaço para a navbar inferior */
+    }
+
+    .content-wrapper {
+        padding: 0 var(--spacing-md);
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+        padding: 0;
+        gap: var(--spacing-md);
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+        padding: 0;
+        gap: var(--spacing-md);
+    }
+
+    .user-menu-container {
+        padding: 0;
+        margin-left: auto;
+    }
+
+    .collapse-btn, .brand-text {
+        display: none !important;
+    }
+
+    .user-menu-btn {
+        padding: var(--spacing-xs) var(--spacing-sm);
+        background: rgba(255, 255, 255, 0.15);
+    }
+
+    .user-menu-content span {
+        display: none;
+    }
+
+    .user-dropdown {
+        position: fixed;
+        top: 60px;
+        right: var(--spacing-md);
+        left: auto;
+        width: 240px;
+        bottom: auto;
+        transform: translateY(-10px);
+        border-radius: var(--border-radius-lg);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+}
+
+@media (max-width: 480px) {
+    .sidebar-header h2 {
+        display: block;
+        font-size: 18px;
+        max-width: 170px;
+        line-height: 1.3;
+    }
+
+    .sidebar-header h2 span {
+        font-size: 18px;
+    }
+
+    .sidebar {
+        padding: var(--spacing-xs) var(--spacing-sm);
+    }
+
+    .stat-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .stat-icon svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .stat-value {
+        font-size: var(--font-size-lg);
+    }
+
+    .card-header {
+        padding: var(--spacing-sm);
+    }
+
+    .data-table th,
+    .data-table td {
+        padding: 0.5rem;
+        font-size: var(--font-size-xs);
+    }
+}
